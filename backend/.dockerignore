@@ -7,3 +7,6 @@ mvnw.cmd
 .vscode/
 *.iml
 .DS_Store
+.git/
+.gitignore
+*.log
