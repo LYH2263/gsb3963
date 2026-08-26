@@ -1,7 +1,22 @@
 .git
+.gitignore
 node_modules
 vendor
 dist
 build
+target
+backend/target
+frontend/node_modules
+frontend/dist
 *.log
 .DS_Store
+.idea
+.vscode
+*.iml
+
+# 题目与开发说明（不打入镜像）
+题目.md
+prompt.md
+user_rule.md
+checklist.md
+self_test.txt
