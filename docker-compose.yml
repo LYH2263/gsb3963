@@ -1,0 +1,45 @@
+services:
+  db:
+    image: mysql:8.0
+    container_name: contact-db
+    command: --character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_ci --default-authentication-plugin=mysql_native_password
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: contact_db
+    volumes:
+      - ./backend/src/main/resources/db/init.sql:/docker-entrypoint-initdb.d/init.sql
+      - ./backend/src/main/resources/db/my.cnf:/etc/mysql/conf.d/my.cnf
+    ports:
+      - "33306:3306"
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "root", "-proot"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: contact-backend
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "13963:8080"
+    environment:
+      - DB_HOST=db
+      - DB_PORT=3306
+      - DB_NAME=contact_db
+      - DB_USER=root
+      - DB_PASSWORD=root
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: contact-frontend
+    depends_on:
+      - backend
+    ports:
+      - "33963:80"
